@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VEXA · TWO SIDES</title>
+<meta name="description" content="TWO SIDES, the new single and film from VEXA. One face, two names. Make the first move.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VEXA · TWO SIDES">
+<meta property="og:description" content="One face, two names. Make the first move and the film starts.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 721px)">
+<link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 720px)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#film">Skip to the film</a>
+
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#top" aria-label="VEXA, back to top"><span>VE</span><span>XA</span></a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#opening">Film</a>
+    <a href="#song">Song</a>
+    <a href="#pieces">Pieces</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the disc set from the film, split down the middle -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <video class="hero__video" muted loop playsinline preload="auto" poster="assets/hero.webp"
+             data-src="assets/hero.mp4" data-src-m="assets/hero-m.mp4" data-poster-m="assets/hero-m.webp"></video>
+    </div>
+    <div class="hero__fade hero__fade--w" aria-hidden="true"></div>
+    <div class="hero__fade hero__fade--b" aria-hidden="true"></div>
+
+    <div class="hero__side hero__side--w">
+      <p class="voice-w">Angel in the morning light.</p>
+      <a class="cta cta--ink" href="#opening">Watch the film</a>
+    </div>
+    <div class="hero__side hero__side--b">
+      <p class="voice-b">Devil dancing after midnight.</p>
+      <button class="cta cta--paper" type="button" data-song-toggle>Play TWO SIDES</button>
+    </div>
+
+    <h1 class="wordmark" id="hero-title">
+      <span class="wordmark__dark" aria-hidden="true">VEXA</span>
+      <span class="wordmark__light">VEXA</span>
+      <span class="sr">VEXA, TWO SIDES</span>
+    </h1>
+  </section>
+
+  <!-- THE OPENING: the signature move. You play 1. e4, she answers, the board becomes the film. -->
+  <section class="opening" id="opening" aria-labelledby="opening-title">
+    <div class="opening__copy">
+      <h2 id="opening-title">Your move.</h2>
+      <p>The film starts on a chessboard, so the site does too. White opens. Lift the pawn on e2 and put it on e4.</p>
+      <div class="opening__actions">
+        <button class="cta cta--ink" type="button" id="play-e4">Play 1. e4</button>
+        <button class="link" type="button" id="skip-board">Skip to the film</button>
+      </div>
+      <p class="movelog" id="movelog" aria-live="polite"><span class="movelog__hint">White to move.</span></p>
+    </div>
+
+    <div class="stage" id="film" data-state="board">
+      <!-- the board layer -->
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <img class="board__img" src="assets/board-start.webp" width="1600" height="1200" alt="A marble chessboard in the starting position, white pieces nearest you." loading="lazy" decoding="async">
+          <img class="board__img board__img--open" src="assets/board-open.webp" width="1600" height="1200" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="patch patch--e2" src="assets/sq-e2.webp" alt="" aria-hidden="true">
+          <img class="patch patch--d7" src="assets/sq-d7.webp" alt="" aria-hidden="true">
+          <img class="piece piece--w" src="assets/pawn-w.webp" alt="" aria-hidden="true">
+          <img class="piece piece--b" src="assets/pawn-b.webp" alt="" aria-hidden="true">
+          <button class="spot spot--e2" type="button" aria-label="White pawn on e2"></button>
+          <button class="spot spot--e4" type="button" aria-label="Square e4" tabindex="-1"></button>
+        </div>
+      </div>
+
+      <!-- the film layer, revealed from the centre line outwards -->
+      <div class="film">
+        <video class="film__video" id="film-video" playsinline preload="none" poster="assets/film-poster.webp"
+               data-src="assets/film-1080.mp4" data-src-s="assets/film-720.mp4"
+               aria-label="TWO SIDES, the film. 45 seconds."></video>
+        <button class="film__big" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <div class="controls glass" role="group" aria-label="Film controls">
+          <button class="ctl ctl--play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+          <span class="ctl__time"><span data-t="cur">0:00</span> / <span data-t="dur">0:45</span></span>
+          <div class="seek">
+            <input type="range" min="0" max="45" step="0.05" value="0" aria-label="Seek the film">
+            <div class="seek__marks" aria-hidden="true"></div>
+          </div>
+          <button class="ctl ctl--mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="i-wave" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="i-x" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button class="ctl ctl--full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="chapters" aria-label="Chapters">
+      <li><button type="button" data-at="0"><b>0:00</b> The split</button></li>
+      <li><button type="button" data-at="7.4"><b>0:07</b> The mirror</button></li>
+      <li><button type="button" data-at="14.7"><b>0:14</b> Light and night</button></li>
+      <li><button type="button" data-at="26"><b>0:26</b> Two thrones</button></li>
+      <li><button type="button" data-at="34.3"><b>0:34</b> The opening</button></li>
+      <li><button type="button" data-at="38.4"><b>0:38</b> Both</button></li>
+    </ol>
+  </section>
+
+  <!-- TWO SIDES: one portrait, two people. Drag the line and the room splits with it. -->
+  <section class="sides" id="sides" aria-labelledby="sides-title">
+    <div class="sides__col sides__col--w">
+      <h2 id="sides-title" class="voice-w voice-w--xl">She's everything I wanna be.</h2>
+      <p>Soft voice, first verse, morning light. She asks the mirror for the truth and is happy to be lied to.</p>
+    </div>
+
+    <figure class="compare" id="compare">
+      <img src="assets/duo-white.webp" width="880" height="1516" alt="VEXA in white: blonde, white patent jacket." loading="lazy" decoding="async">
+      <div class="compare__b">
+        <img src="assets/duo-black.webp" width="880" height="1516" alt="VEXA in black: dark hair, black lipstick, black leather." loading="lazy" decoding="async">
+      </div>
+      <div class="compare__line" aria-hidden="true"><span></span></div>
+      <input class="compare__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="Move the line between White and Black">
+    </figure>
+
+    <div class="sides__col sides__col--b">
+      <p class="voice-b voice-b--xl" role="presentation">But she's a little too much like me.</p>
+      <p>Low voice, the answer. Same face, same name, louder after midnight.</p>
+    </div>
+  </section>
+
+  <!-- THE RECORD -->
+  <section class="song" id="song" aria-labelledby="song-title">
+    <div class="record" id="record" tabindex="0" role="button" aria-label="Play TWO SIDES" aria-pressed="false">
+      <div class="disc-track" aria-hidden="true">
+        <div class="disc-roll">
+          <div class="disc">
+            <div class="disc__label"><span>VEXA</span><small>TWO SIDES</small></div>
+          </div>
+          <div class="disc__sheen"></div>
+        </div>
+      </div>
+      <div class="sleeve">
+        <img src="assets/cover.webp" width="1200" height="1200" alt="Cover of TWO SIDES: one face, split down the middle, blonde on the left and black hair on the right." loading="lazy" decoding="async">
+        <div class="sleeve__type" aria-hidden="true"><span>VEXA</span><span>TWO SIDES</span></div>
+      </div>
+      <div class="tonearm" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div class="player">
+      <h2 id="song-title">TWO SIDES</h2>
+      <p class="player__meta">Single · 2:59</p>
+      <div class="player__row">
+        <button class="play glass" type="button" id="song-play" aria-label="Play TWO SIDES"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <div class="scrub">
+          <input type="range" min="0" max="179" step="0.1" value="0" id="song-seek" aria-label="Seek the song">
+          <div class="scrub__time"><span id="song-cur">0:00</span><span>2:59</span></div>
+        </div>
+      </div>
+      <div class="lyrics" id="lyrics" aria-label="Lyrics, follows the song">
+        <ol class="lyrics__list"></ol>
+      </div>
+      <p class="player__key"><span class="voice-w">Serif is White.</span> <span class="voice-b">CAPS ARE BLACK.</span> Both, when they sing together.</p>
+    </div>
+    <audio id="song-audio" preload="none" src="assets/two-sides.m4a"></audio>
+  </section>
+
+  <!-- PIECES: stills from the film, laid out on the board they came from -->
+  <section class="pieces" id="pieces" aria-labelledby="pieces-title">
+    <div class="pieces__head">
+      <h2 id="pieces-title">Pieces</h2>
+      <p>Stills from the film, set on the board they came from.</p>
+    </div>
+    <ul class="grid">
+      <li class="cell cell--img"><button type="button" data-full="assets/g-split.webp" data-cap="The mirror"><img src="assets/g-split-s.webp" width="696" height="900" alt="VEXA's face split down the middle, white and black." loading="lazy" decoding="async"><span>The mirror</span></button></li>
+      <li class="cell cell--sq cell--dark" aria-hidden="true"><i>d5</i></li>
+      <li class="cell cell--img"><button type="button" data-full="assets/g-light.webp" data-cap="Light and night"><img src="assets/g-light-s.webp" width="688" height="900" alt="The two of them dancing in a shaft of sunlight." loading="lazy" decoding="async"><span>Light and night</span></button></li>
+      <li class="cell cell--img"><button type="button" data-full="assets/g-disc.webp" data-cap="The split"><img src="assets/g-disc-s.webp" width="673" height="900" alt="White and Black standing back to back in front of the split disc." loading="lazy" decoding="async"><span>The split</span></button></li>
+
+      <li class="cell cell--sq cell--light" aria-hidden="true"><i>e4</i></li>
+      <li class="cell cell--img"><button type="button" data-full="assets/g-pieces.webp" data-cap="Giant pieces"><img src="assets/g-pieces-s.webp" width="790" height="900" alt="Giant chess pieces towering over the two of them." loading="lazy" decoding="async"><span>Giant pieces</span></button></li>
+      <li class="cell cell--sq cell--dark" aria-hidden="true"><i>Nf3</i></li>
+      <li class="cell cell--img"><button type="button" data-full="assets/g-thrones.webp" data-cap="Two thrones"><img src="assets/g-thrones-s.webp" width="900" height="811" alt="Two thrones, one white, one black." loading="lazy" decoding="async"><span>Two thrones</span></button></li>
+
+      <li class="cell cell--img"><button type="button" data-full="assets/g-board.webp" data-cap="The opening"><img src="assets/g-board-s.webp" width="585" height="900" alt="The chessboard on the table between them." loading="lazy" decoding="async"><span>The opening</span></button></li>
+      <li class="cell cell--sq cell--light" aria-hidden="true"><i>Nc6</i></li>
+      <li class="cell cell--img cell--wide"><button type="button" data-full="assets/g-kneel.webp" data-cap="Both"><img src="assets/g-kneel-s.webp" width="900" height="491" alt="Black and White kneeling side by side on a marble board under an open sky." loading="lazy" decoding="async"><span>Both</span></button></li>
+    </ul>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close" aria-labelledby="close-title">
+    <img class="close__img" src="assets/close.webp" width="2400" height="1309" alt="Black and White kneeling on the marble board, a white spiral rising behind them." loading="lazy" decoding="async">
+    <div class="close__copy">
+      <h2 id="close-title"><span class="voice-b">I was never black or white.</span><span class="voice-w">I'm everything between the lines.</span></h2>
+      <div class="close__actions">
+        <button class="cta cta--paper" type="button" data-watch-again>Watch again</button>
+        <button class="cta cta--glass glass" type="button" data-song-toggle>Play TWO SIDES</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>VEXA is a fictional artist. Music, film and imagery for this concept were made with generative tools.</p>
+  <p><a href="#top">Back to the start</a></p>
+</footer>
+
+<!-- now playing, for when the record has scrolled away -->
+<button class="np glass" type="button" id="np" aria-label="Pause TWO SIDES" hidden>
+  <span class="np__disc" aria-hidden="true"></span>
+  <span class="np__line" id="np-line">TWO SIDES</span>
+</button>
+
+<dialog class="lb" id="lb" aria-label="Still from the film">
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <div class="lb__nav">
+    <button type="button" data-lb="prev" aria-label="Previous still">Prev</button>
+    <button type="button" data-lb="next" aria-label="Next still">Next</button>
+    <button type="button" data-lb="close" aria-label="Close">Close</button>
+  </div>
+</dialog>
+
+<script src="lyrics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
